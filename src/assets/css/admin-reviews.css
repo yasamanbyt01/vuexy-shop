@@ -6,17 +6,6 @@
   padding-top: 1.75rem !important;
 }
 
-/* Keep the footer divider, but put spacing on an inner wrapper so Bootstrap or
-   theme .card-footer rules cannot collapse the gap above the pagination controls. */
-.admin-reviews-page > section.card > .admin-reviews-pagination {
-  padding: 0 !important;
-}
-
-.admin-reviews-page .admin-reviews-pagination-content {
-  min-height: 4.5rem;
-  padding: 1.5rem 1.5rem 1.25rem;
-}
-
 /* Modal entrance and exit. The React component keeps the dialog mounted for
    the exit duration before removing it from the DOM. */
 .admin-review-delete-overlay {
@@ -79,11 +68,6 @@
 @media (max-width: 575.98px) {
   .admin-reviews-page .admin-review-insights .card > .card-body {
     padding-top: 1.35rem !important;
-  }
-
-  .admin-reviews-page .admin-reviews-pagination-content {
-    min-height: 4rem;
-    padding: 1.2rem 1rem 1rem;
   }
 }
 

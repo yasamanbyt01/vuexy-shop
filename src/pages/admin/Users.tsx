@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import { Link } from "react-router-dom";
+import AdminPagination from "../../components/ui/AdminPagination";
 import { useAuth } from "../../hooks/useAuth";
 import {
   createAdminUser,
@@ -353,45 +354,16 @@ const Users = () => {
                 </table>
               </div>
 
-              <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 p-3 border-top">
-                <small className="text-body-secondary">
-                  نمایش {firstItem.toLocaleString("fa-IR")} تا{" "}
-                  {lastItem.toLocaleString("fa-IR")} از{" "}
-                  {customers.length.toLocaleString("fa-IR")} مشتری
-                </small>
-                <div className="d-flex align-items-center gap-2">
-                  <button
-                    type="button"
-                    className="btn btn-label-secondary btn-sm"
-                    onClick={() => setPage((value) => Math.max(1, value - 1))}
-                    disabled={currentPage <= 1}
-                  >
-                    <i
-                      className="icon-base ti tabler-chevron-right me-1"
-                      aria-hidden="true"
-                    />
-                    قبلی
-                  </button>
-                  <span className="small text-body-secondary">
-                    {currentPage.toLocaleString("fa-IR")} /{" "}
-                    {totalPages.toLocaleString("fa-IR")}
-                  </span>
-                  <button
-                    type="button"
-                    className="btn btn-label-secondary btn-sm"
-                    onClick={() =>
-                      setPage((value) => Math.min(totalPages, value + 1))
-                    }
-                    disabled={currentPage >= totalPages}
-                  >
-                    بعدی
-                    <i
-                      className="icon-base ti tabler-chevron-left ms-1"
-                      aria-hidden="true"
-                    />
-                  </button>
-                </div>
-              </div>
+              <AdminPagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                startItem={firstItem}
+                endItem={lastItem}
+                total={customers.length}
+                itemLabel="مشتری"
+                onPageChange={setPage}
+                disabled={loading}
+              />
             </>
           )}
         </div>

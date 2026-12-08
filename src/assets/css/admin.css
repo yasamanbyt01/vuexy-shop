@@ -747,12 +747,7 @@
   }
 }
 
-/* Review dashboard insights, delete confirmation, and pagination spacing */
-.admin-reviews-page .admin-reviews-pagination {
-  padding-top: 1.25rem;
-  padding-bottom: 1rem;
-}
-
+/* Review dashboard insights and delete confirmation */
 .admin-review-average-value {
   display: flex;
   align-items: center;
@@ -939,9 +934,114 @@
   .admin-review-insight-metric span {
     font-size: 0.65rem;
   }
+}
 
-  .admin-reviews-page .admin-reviews-pagination {
-    padding-top: 1rem;
-    padding-bottom: 0.85rem;
+/* Shared admin pagination and non-blocking product page transitions */
+.admin-pagination {
+  min-width: 0;
+}
+
+.admin-pagination .page-link {
+  min-width: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-products-search-actions {
+  align-self: end;
+  flex: 0 0 auto;
+}
+
+.admin-products-search-actions .btn {
+  white-space: nowrap;
+}
+
+.admin-products-inline-loading,
+.admin-products-refreshing {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--bs-secondary-color, #a5a3ae);
+  font-size: 0.8rem;
+}
+
+.admin-products-inline-loading {
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 575.98px) {
+  /* Keep the result count and controls on one aligned row on phones. */
+  .admin-pagination {
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0.4rem !important;
+    padding: 0.65rem 0.75rem !important;
+  }
+
+  .admin-pagination-summary {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    font-size: 0.68rem;
+    line-height: 1.4;
+  }
+
+  .admin-pagination-controls {
+    flex: 0 0 auto;
+    width: auto;
+  }
+
+  .admin-pagination-controls > div {
+    flex-wrap: nowrap;
+    gap: 0.25rem !important;
+  }
+
+  .admin-pagination-controls .btn {
+    white-space: nowrap;
+    padding: 0.3rem 0.4rem;
+    font-size: 0.68rem;
+    line-height: 1.35;
+  }
+
+  .admin-pagination-controls .small {
+    white-space: nowrap;
+    font-size: 0.68rem;
+  }
+}
+
+/* Keep product search actions attached to the search field. */
+.admin-products-search-toolbar {
+  min-width: 0;
+}
+
+.admin-products-search-toolbar > .input-group {
+  min-width: 0;
+}
+
+/* Keep the current product rows mounted while the next page is loading. */
+.admin-products-table-wrap {
+  opacity: 1;
+  transition: opacity 180ms ease;
+}
+
+.admin-products-table-wrap.is-loading {
+  opacity: 0.62;
+}
+
+@media (max-width: 575.98px) {
+  .admin-products-search-actions {
+    width: 100%;
+  }
+
+  .admin-products-search-actions .btn-primary {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-products-table-wrap {
+    transition: none;
   }
 }

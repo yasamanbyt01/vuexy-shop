@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import AdminConfirmModal from "../../components/Admin/AdminConfirmModal";
+import AdminPagination from "../../components/ui/AdminPagination";
 import { getCategories, type ApiCategory } from "../../services/categories";
 import {
   deleteProduct,
@@ -22,9 +23,11 @@ const Products = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
   const [page, setPage] = useState(1);
+  const [loadedPage, setLoadedPage] = useState(1);
   const [total, setTotal] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
+  const [hasLoaded, setHasLoaded] = useState(false);
   const [categoriesLoading, setCategoriesLoading] = useState(true);
   const [error, setError] = useState("");
   const [categoriesError, setCategoriesError] = useState("");
@@ -80,13 +83,11 @@ const Products = () => {
         });
         if (cancelled) return;
         setProducts(result.data);
+        setLoadedPage(page);
         setTotal(result.meta.total);
         setTotalPages(Math.max(result.meta.totalPages, 1));
       } catch (requestError) {
         if (!cancelled) {
-          setProducts([]);
-          setTotal(0);
-          setTotalPages(1);
           setError(
             requestError instanceof Error
               ? requestError.message
@@ -94,7 +95,10 @@ const Products = () => {
           );
         }
       } finally {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+          setHasLoaded(true);
+        }
       }
     };
     void loadProducts();
@@ -137,8 +141,8 @@ const Products = () => {
     }
   };
 
-  const startItem = total === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
-  const endItem = Math.min(page * PAGE_SIZE, total);
+  const startItem = total === 0 ? 0 : (loadedPage - 1) * PAGE_SIZE + 1;
+  const endItem = Math.min(loadedPage * PAGE_SIZE, total);
 
   return (
     <div className="admin-page" dir="rtl">
@@ -175,10 +179,17 @@ const Products = () => {
           <div className="d-flex flex-wrap align-items-center justify-content-between gap-2">
             <div>
               <h5 className="card-title mb-1">همه محصولات</h5>
-              <p className="text-body-secondary small mb-0">
-                {loading
-                  ? "در حال بارگذاری..."
-                  : `${total.toLocaleString("fa-IR")} محصول`}
+              <p className="text-body-secondary small mb-0 d-flex align-items-center gap-2">
+                {total.toLocaleString("fa-IR")} محصول
+                {loading && hasLoaded && (
+                  <span className="admin-products-refreshing" role="status">
+                    <span
+                      className="spinner-border spinner-border-sm"
+                      aria-hidden="true"
+                    />
+                    در حال به‌روزرسانی
+                  </span>
+                )}
               </p>
             </div>
             <button
@@ -200,28 +211,48 @@ const Products = () => {
             onSubmit={handleSearch}
             className="row g-3 align-items-end mb-4"
           >
-            <div className="col-12 col-lg-5">
+            <div className="col-12 col-lg-8">
               <label htmlFor="admin-product-search" className="form-label">
                 جست‌وجوی محصول
               </label>
-              <div className="input-group">
-                <span className="input-group-text">
-                  <i
-                    className="icon-base ti tabler-search"
-                    aria-hidden="true"
+              <div className="d-flex flex-column flex-sm-row gap-2 admin-products-search-toolbar">
+                <div className="input-group flex-grow-1">
+                  <span className="input-group-text">
+                    <i
+                      className="icon-base ti tabler-search"
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <input
+                    id="admin-product-search"
+                    type="search"
+                    className="form-control"
+                    placeholder="نام محصول را وارد کنید..."
+                    value={searchInput}
+                    onChange={(event) => setSearchInput(event.target.value)}
                   />
-                </span>
-                <input
-                  id="admin-product-search"
-                  type="search"
-                  className="form-control"
-                  placeholder="نام محصول را وارد کنید..."
-                  value={searchInput}
-                  onChange={(event) => setSearchInput(event.target.value)}
-                />
+                </div>
+                <div className="d-flex gap-2 admin-products-search-actions">
+                  <button type="submit" className="btn btn-primary flex-grow-1">
+                    <i
+                      className="icon-base ti tabler-search me-1"
+                      aria-hidden="true"
+                    />
+                    جست‌وجو
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-label-secondary"
+                    onClick={resetFilters}
+                    title="پاک کردن فیلترها"
+                    aria-label="پاک کردن فیلترها"
+                  >
+                    <i className="icon-base ti tabler-x" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
             </div>
-            <div className="col-12 col-md-7 col-lg-4">
+            <div className="col-12 col-lg-4">
               <label htmlFor="admin-product-category" className="form-label">
                 دسته‌بندی
               </label>
@@ -242,24 +273,6 @@ const Products = () => {
                   </option>
                 ))}
               </select>
-            </div>
-            <div className="col-12 col-md-5 col-lg-3 d-flex gap-2">
-              <button type="submit" className="btn btn-primary flex-grow-1">
-                <i
-                  className="icon-base ti tabler-search me-1"
-                  aria-hidden="true"
-                />
-                جست‌وجو
-              </button>
-              <button
-                type="button"
-                className="btn btn-label-secondary"
-                onClick={resetFilters}
-                title="پاک کردن فیلترها"
-                aria-label="پاک کردن فیلترها"
-              >
-                <i className="icon-base ti tabler-x" aria-hidden="true" />
-              </button>
             </div>
           </form>
 
@@ -284,7 +297,7 @@ const Products = () => {
             </div>
           )}
 
-          {loading ? (
+          {loading && !hasLoaded ? (
             <div className="text-center py-5" role="status">
               <div
                 className="spinner-border text-primary mb-3"
@@ -294,7 +307,7 @@ const Products = () => {
                 در حال دریافت محصولات...
               </p>
             </div>
-          ) : error ? null : products.length === 0 ? (
+          ) : error && products.length === 0 ? null : products.length === 0 ? (
             <div className="text-center py-5">
               <i
                 className="icon-base ti tabler-search-off icon-2xl text-body-secondary mb-3"
@@ -314,7 +327,19 @@ const Products = () => {
             </div>
           ) : (
             <>
-              <div className="table-responsive admin-products-table-wrap">
+              {loading && hasLoaded && (
+                <div className="admin-products-inline-loading" role="status">
+                  <span
+                    className="spinner-border spinner-border-sm"
+                    aria-hidden="true"
+                  />
+                  در حال دریافت اطلاعات صفحه...
+                </div>
+              )}
+              <div
+                className={`table-responsive admin-products-table-wrap${loading && hasLoaded ? " is-loading" : ""}`}
+                aria-busy={loading}
+              >
                 <table className="table table-hover align-middle admin-products-table mb-0">
                   <thead>
                     <tr>
@@ -420,57 +445,16 @@ const Products = () => {
                   </tbody>
                 </table>
               </div>
-              <div className="d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3 pt-4">
-                <p className="text-body-secondary small mb-0">
-                  نمایش {startItem.toLocaleString("fa-IR")} تا{" "}
-                  {endItem.toLocaleString("fa-IR")} از{" "}
-                  {total.toLocaleString("fa-IR")} محصول
-                </p>
-                <nav aria-label="صفحه‌بندی محصولات">
-                  <ul className="pagination pagination-sm mb-0">
-                    <li className={`page-item${page <= 1 ? " disabled" : ""}`}>
-                      <button
-                        type="button"
-                        className="page-link"
-                        disabled={page <= 1}
-                        onClick={() =>
-                          setPage((value) => Math.max(1, value - 1))
-                        }
-                        aria-label="صفحه قبل"
-                      >
-                        <i
-                          className="icon-base ti tabler-chevron-right"
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </li>
-                    <li className="page-item active" aria-current="page">
-                      <span className="page-link">
-                        {page.toLocaleString("fa-IR")} /{" "}
-                        {totalPages.toLocaleString("fa-IR")}
-                      </span>
-                    </li>
-                    <li
-                      className={`page-item${page >= totalPages ? " disabled" : ""}`}
-                    >
-                      <button
-                        type="button"
-                        className="page-link"
-                        disabled={page >= totalPages}
-                        onClick={() =>
-                          setPage((value) => Math.min(totalPages, value + 1))
-                        }
-                        aria-label="صفحه بعد"
-                      >
-                        <i
-                          className="icon-base ti tabler-chevron-left"
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </li>
-                  </ul>
-                </nav>
-              </div>
+              <AdminPagination
+                currentPage={loadedPage}
+                totalPages={totalPages}
+                startItem={startItem}
+                endItem={endItem}
+                total={total}
+                itemLabel="محصول"
+                onPageChange={setPage}
+                disabled={loading}
+              />
             </>
           )}
         </div>

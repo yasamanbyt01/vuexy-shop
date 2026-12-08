@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import "../../assets/css/admin-reviews.css";
 import { useAuth } from "../../hooks/useAuth";
+import AdminPagination from "../../components/ui/AdminPagination";
 import {
   deleteAdminReview,
   getAdminReviews,
@@ -670,47 +671,15 @@ const Reviews = () => {
         </div>
 
         {!loading && !error && filtered.length > 0 && (
-          <div className="card-footer admin-reviews-pagination">
-            <div className="admin-reviews-pagination-content d-flex flex-wrap align-items-center justify-content-between gap-2">
-              <small className="text-body-secondary">
-                نمایش{" "}
-                {Math.min(
-                  (currentPage - 1) * PAGE_SIZE + 1,
-                  filtered.length,
-                ).toLocaleString("fa-IR")}{" "}
-                تا{" "}
-                {Math.min(
-                  currentPage * PAGE_SIZE,
-                  filtered.length,
-                ).toLocaleString("fa-IR")}{" "}
-                از {filtered.length.toLocaleString("fa-IR")} نظر
-              </small>
-              <div className="d-flex align-items-center gap-2">
-                <button
-                  type="button"
-                  className="btn btn-label-secondary btn-sm"
-                  disabled={currentPage <= 1}
-                  onClick={() => setPage((value) => Math.max(1, value - 1))}
-                >
-                  قبلی
-                </button>
-                <span className="small text-body-secondary">
-                  {currentPage.toLocaleString("fa-IR")} /{" "}
-                  {totalPages.toLocaleString("fa-IR")}
-                </span>
-                <button
-                  type="button"
-                  className="btn btn-label-secondary btn-sm"
-                  disabled={currentPage >= totalPages}
-                  onClick={() =>
-                    setPage((value) => Math.min(totalPages, value + 1))
-                  }
-                >
-                  بعدی
-                </button>
-              </div>
-            </div>
-          </div>
+          <AdminPagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            startItem={(currentPage - 1) * PAGE_SIZE + 1}
+            endItem={Math.min(currentPage * PAGE_SIZE, filtered.length)}
+            total={filtered.length}
+            itemLabel="نظر"
+            onPageChange={setPage}
+          />
         )}
       </section>
 
