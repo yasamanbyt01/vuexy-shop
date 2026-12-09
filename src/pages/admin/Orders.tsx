@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { ChangeEvent } from "react";
 import { Link } from "react-router-dom";
+import AdminPagination from "../../components/ui/AdminPagination";
 import { useAuth } from "../../hooks/useAuth";
 import {
   getAdminOrders,
@@ -9,6 +10,8 @@ import {
 } from "../../services/orders";
 import { formatPrice } from "../../utils/price";
 import "../../assets/css/admin-orders.css";
+
+const PAGE_SIZE = 10;
 
 const statusLabels: Record<OrderStatus, string> = {
   pending: "در انتظار",
@@ -45,6 +48,7 @@ const Orders = () => {
   const [retry, setRetry] = useState(0);
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("all");
+  const [page, setPage] = useState(1);
 
   useEffect(() => {
     let active = true;
@@ -90,8 +94,25 @@ const Orders = () => {
     [orders, search, status],
   );
 
-  const onStatusChange = (event: ChangeEvent<HTMLSelectElement>) =>
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const paginatedOrders = filtered.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE,
+  );
+  const firstItem =
+    filtered.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1;
+  const lastItem = Math.min(currentPage * PAGE_SIZE, filtered.length);
+
+  const onSearchChange = (value: string) => {
+    setSearch(value);
+    setPage(1);
+  };
+
+  const onStatusChange = (event: ChangeEvent<HTMLSelectElement>) => {
     setStatus(event.target.value);
+    setPage(1);
+  };
 
   return (
     <div className="admin-page admin-orders-page" dir="rtl">
@@ -174,7 +195,7 @@ const Orders = () => {
                 id="order-search"
                 className="form-control"
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) => onSearchChange(e.target.value)}
                 placeholder="شناسه سفارش، نام یا ایمیل مشتری"
               />
             </div>
@@ -228,67 +249,79 @@ const Orders = () => {
               </p>
             </div>
           ) : (
-            <div className="table-responsive">
-              <table className="table table-hover align-middle mb-0">
-                <thead>
-                  <tr>
-                    <th>سفارش</th>
-                    <th>تاریخ</th>
-                    <th>مشتری</th>
-                    <th>پرداخت</th>
-                    <th>مبلغ کل</th>
-                    <th>وضعیت</th>
-                    <th>جزئیات</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filtered.map((order) => (
-                    <tr key={order.id}>
-                      <td className="fw-medium">
-                        #{order.id.toLocaleString("fa-IR")}
-                      </td>
-                      <td className="text-nowrap">
-                        {dateLabel(order.createdAt)}
-                      </td>
-                      <td>
-                        <div className="fw-medium">
-                          {order.customerName ||
-                            order.user?.name ||
-                            order.shippingName ||
-                            "مشتری"}
-                        </div>
-                        <small className="text-body-secondary">
-                          {order.customerEmail || order.user?.email || "—"}
-                        </small>
-                      </td>
-                      <td>
-                        {paymentLabels[order.paymentMethod ?? ""] ||
-                          order.paymentMethod ||
-                          "—"}
-                      </td>
-                      <td className="text-nowrap fw-medium">
-                        {formatPrice(order.total)}
-                      </td>
-                      <td>
-                        <span
-                          className={`badge ${statusClasses[order.status] || "bg-label-secondary"}`}
-                        >
-                          {statusLabels[order.status] || order.status}
-                        </span>
-                      </td>
-                      <td>
-                        <Link
-                          className="btn btn-sm btn-label-primary"
-                          to={`/admin/orders/${order.id}`}
-                        >
-                          مشاهده
-                        </Link>
-                      </td>
+            <>
+              <div className="table-responsive">
+                <table className="table table-hover align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>سفارش</th>
+                      <th>تاریخ</th>
+                      <th>مشتری</th>
+                      <th>پرداخت</th>
+                      <th>مبلغ کل</th>
+                      <th>وضعیت</th>
+                      <th>جزئیات</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody>
+                    {paginatedOrders.map((order) => (
+                      <tr key={order.id}>
+                        <td className="fw-medium">
+                          #{order.id.toLocaleString("fa-IR")}
+                        </td>
+                        <td className="text-nowrap">
+                          {dateLabel(order.createdAt)}
+                        </td>
+                        <td>
+                          <div className="fw-medium">
+                            {order.customerName ||
+                              order.user?.name ||
+                              order.shippingName ||
+                              "مشتری"}
+                          </div>
+                          <small className="text-body-secondary">
+                            {order.customerEmail || order.user?.email || "—"}
+                          </small>
+                        </td>
+                        <td>
+                          {paymentLabels[order.paymentMethod ?? ""] ||
+                            order.paymentMethod ||
+                            "—"}
+                        </td>
+                        <td className="text-nowrap fw-medium">
+                          {formatPrice(order.total)}
+                        </td>
+                        <td>
+                          <span
+                            className={`badge ${statusClasses[order.status] || "bg-label-secondary"}`}
+                          >
+                            {statusLabels[order.status] || order.status}
+                          </span>
+                        </td>
+                        <td>
+                          <Link
+                            className="btn btn-sm btn-label-primary"
+                            to={`/admin/orders/${order.id}`}
+                          >
+                            مشاهده
+                          </Link>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <AdminPagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                startItem={firstItem}
+                endItem={lastItem}
+                total={filtered.length}
+                itemLabel="سفارش"
+                onPageChange={setPage}
+                disabled={loading}
+              />
+            </>
           )}
         </div>
       </section>
