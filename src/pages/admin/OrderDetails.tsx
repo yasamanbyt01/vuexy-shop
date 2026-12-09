@@ -176,7 +176,7 @@ const OrderDetails = () => {
                 </div>
                 <div className="card-body admin-order-main-body">
                   <div className="table-responsive">
-                    <table className="table align-middle">
+                    <table className="table align-middle admin-order-items-table">
                       <thead>
                         <tr>
                           <th>محصول</th>
@@ -189,7 +189,7 @@ const OrderDetails = () => {
                         {order.items.map((item) => (
                           <tr key={item.id}>
                             <td>
-                              <div className="d-flex align-items-center gap-3">
+                              <div className="d-flex align-items-center gap-3 admin-order-product-cell">
                                 {item.productImage ? (
                                   <img
                                     src={getProductImageUrl(item.productImage)}
@@ -204,7 +204,7 @@ const OrderDetails = () => {
                                   </span>
                                 )}
                                 <div>
-                                  <div className="fw-medium">
+                                  <div className="fw-medium admin-order-product-name">
                                     {item.productName}
                                   </div>
                                   <small className="text-body-secondary">
@@ -227,17 +227,17 @@ const OrderDetails = () => {
                     </table>
                   </div>
                   <hr />
-                  <div className="row justify-content-end">
-                    <div className="col-12 col-md-7 col-lg-6">
-                      <div className="d-flex justify-content-between gap-3 mb-2">
+                  <div className="row justify-content-end admin-order-summary-row">
+                    <div className="col-12">
+                      <div className="admin-order-summary-line">
                         <span className="text-body-secondary">جمع محصولات</span>
                         <span>{formatPrice(order.subtotal)}</span>
                       </div>
-                      <div className="d-flex justify-content-between gap-3 mb-2">
+                      <div className="admin-order-summary-line">
                         <span className="text-body-secondary">هزینه ارسال</span>
                         <span>{formatPrice(order.deliveryPrice)}</span>
                       </div>
-                      <div className="d-flex justify-content-between gap-3 pt-3 border-top">
+                      <div className="admin-order-summary-total">
                         <strong>مبلغ نهایی</strong>
                         <strong className="text-primary">
                           {formatPrice(order.total)}

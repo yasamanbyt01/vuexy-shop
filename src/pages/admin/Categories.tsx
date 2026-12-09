@@ -223,7 +223,7 @@ const Categories = () => {
       )}
 
       <section className="card">
-        <div className="card-header border-bottom d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div className="card-header border-bottom admin-categories-card-header d-flex align-items-center justify-content-between gap-3">
           <div>
             <h5 className="card-title mb-1">فهرست دسته‌بندی‌ها</h5>
             <p className="text-body-secondary small mb-0">
@@ -232,7 +232,7 @@ const Categories = () => {
                 : `${filteredCategories.length.toLocaleString("fa-IR")} از ${categories.length.toLocaleString("fa-IR")} دسته‌بندی`}
             </p>
           </div>
-          <div className="d-flex flex-wrap gap-2">
+          <div className="admin-categories-toolbar">
             <div className="input-group admin-category-search">
               <span className="input-group-text">
                 <i className="icon-base ti tabler-search" aria-hidden="true" />
