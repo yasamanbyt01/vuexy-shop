@@ -1092,3 +1092,61 @@
     width: auto;
   }
 }
+
+/* Admin dashboard overview */
+.admin-dashboard-stat-card .card-body {
+  min-width: 0;
+}
+
+.admin-dashboard-stat-card h3 {
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-dashboard-status-list {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.admin-dashboard-status-progress {
+  height: 0.45rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--bs-tertiary-bg, #f1f0f2);
+}
+
+.admin-dashboard-status-progress .progress-bar {
+  border-radius: 999px;
+  transition: width 180ms ease;
+}
+
+.admin-dashboard-orders-table th {
+  color: var(--bs-secondary-color, #a5a3ae);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.admin-dashboard-customer-cell {
+  min-width: 110px;
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-dashboard-page .admin-quick-link {
+  min-width: 0;
+}
+
+@media (max-width: 575.98px) {
+  .admin-dashboard-orders-table th,
+  .admin-dashboard-orders-table td {
+    padding-inline: 0.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-dashboard-status-progress .progress-bar {
+    transition: none;
+  }
+}
