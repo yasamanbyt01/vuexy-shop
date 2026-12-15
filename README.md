@@ -1,73 +1,219 @@
-# React + TypeScript + Vite
+# Vuexy Shop
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A Persian RTL e-commerce application built with **React, TypeScript, and Vite**, featuring a customer-facing storefront and an administrative dashboard.
 
-Currently, two official plugins are available:
+The application communicates with a separate NestJS backend for authentication, product management, orders, and other e-commerce functionality.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+### Customer Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- User authentication and protected routes.
+- Product browsing and product details.
+- Shopping cart management.
+- Checkout and order placement.
+- Multiple delivery options.
+- User profile management.
+- Order history and order details.
+- Favorites management.
+- Address management.
 
-## Expanding the ESLint configuration
+### Admin Dashboard
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Product management.
+- Category management.
+- User management.
+- Review management.
+- Order management.
+- Order details and status management.
+- Pagination and filtering.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Other Features
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Persian localization and RTL layout.
+- Responsive interface.
+- REST API integration.
+- Persistent cart data using local storage.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Tech Stack
+
+### Frontend
+
+- React
+- TypeScript
+- Vite
+- CSS
+- REST API integration
+
+### Backend
+
+- NestJS
+- TypeORM
+- MySQL
+- MongoDB with Mongoose
+- Redis
+- JWT Authentication
+- Swagger
+
+## Project Structure
+
+The project consists of two separate applications:
+
+- **Frontend:** React + TypeScript + Vite
+- **Backend:** NestJS REST API
+
+Both applications must be running for the complete application to work locally.
+
+## Getting Started
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Node.js (v20 or later recommended)
+- npm
+- MySQL
+- MongoDB
+- Redis
+
+### 1. Clone the Repositories
+
+Clone the frontend repository:
+
+```bash
+git clone https://github.com/yasamanbyt01/vuexy-shop.git
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Clone the backend repository:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone https://github.com/yasamanbyt01/nest-shop-api.git
 ```
+
+### 2. Backend Setup
+
+Navigate to the backend directory:
+
+```bash
+cd nest-shop-api
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create a `.env` file in the backend root directory and configure the following variables:
+
+```env
+PORT=3000
+
+DB_HOST=localhost
+DB_PORT=3306
+DB_USERNAME=your_mysql_username
+DB_PASSWORD=your_mysql_password
+DB_DATABASE=your_database_name
+
+MONGO_URI=your_mongodb_connection_string
+
+REDIS_URL=redis://localhost:6379
+
+JWT_SECRET=your_jwt_secret
+```
+
+Replace the placeholder values with your actual local database credentials and configuration.
+
+Make sure MySQL, MongoDB, and Redis are running and that the required databases are available.
+
+Start the backend development server:
+
+```bash
+npm run start:dev
+```
+
+The API will be available at:
+
+http://localhost:3000
+
+Swagger API documentation:
+
+http://localhost:3000/api
+
+### 3. Frontend Setup
+
+Open a separate terminal and navigate to the frontend directory:
+
+```bash
+cd vuexy-shop
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create a `.env` file in the frontend root directory:
+
+```env
+VITE_API_URL=http://localhost:3000
+```
+
+Start the frontend development server:
+
+```bash
+npm run dev
+```
+
+The application will be available at:
+
+http://localhost:5173
+
+### 4. Running Both Applications
+
+For local development, both applications must be running simultaneously:
+
+| Application | Command                   | URL                       |
+| ----------- | ------------------------- | ------------------------- |
+| Frontend    | `npm run dev`             | http://localhost:5173     |
+| Backend     | `npm run start:dev`       | http://localhost:3000     |
+| Swagger     | Available through backend | http://localhost:3000/api |
+
+## Backend Additional Commands
+
+Build the backend:
+
+```bash
+npm run build
+```
+
+Run the production build:
+
+```bash
+npm run start:prod
+```
+
+Run linting:
+
+```bash
+npm run lint
+```
+
+## Frontend Additional Commands
+
+Build the frontend:
+
+```bash
+npm run build
+```
+
+Preview the production build:
+
+```bash
+npm run preview
+```
+
+## License
+
+This project is developed as a personal learning and portfolio project.
